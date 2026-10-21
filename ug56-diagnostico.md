@@ -1,20 +1,20 @@
 # Diagnóstico y ejercicio final
 
-| Síntoma                         | Qué revisar primero                                                                             |
-| :------------------------------ | :---------------------------------------------------------------------------------------------- |
-| No existe join                  | AU915, canales 8–15, claves OTAA, DevEUI y antena.                                              |
-| Hay join, no hay valores        | Esperar reporte y comprobar codec/modelo en el LNS.                                             |
-| Uplink en LNS, nada en Node-RED | LNS habilitado, MQTT in local, filtros y Debug completo.                                        |
-| Error “Falta object”            | Revisar el codec del LNS y el mensaje completo de MQTT in local.                                |
-| No conecta a ThingsBoard        | Host y puerto MQTT, token del gateway, TLS y hora del equipo.                                   |
-| No aparecen hijos               | Gateway habilitado y publicación en `v1/gateway/connect`; nombres DevEUI.                       |
-| Dashboard sin datos             | Alias correcto y ventana temporal. Las muestras conservan su fecha de captura.                  |
-| RPC no llega                    | Seleccionar el hijo LT y registrarlo mediante Gateway API. Revisar la suscripción RPC.          |
-| RPC indica simulación           | Cambiar `ENABLE_DOWNLINK` después del ensayo manual.                                            |
-| RPC preparado, sin actuación    | Payload dinámico, MQTT out local, EUI, FPort, clase C y registro de paquetes.                   |
-| DO reporta H y LED apagado      | Corresponde a salida liberada. Sin carga puede flotar; no significa que suministre una tensión. |
-| Consulta de estado antigua      | Esperar uplink reciente y revisar intervalo frente a `STATE_MAX_AGE_S`.                         |
-| Segundo comando rechazado       | Esperar dos segundos y usar una nueva solicitud RPC.                                            |
+| Síntoma                        | Qué revisar primero                                                                             |
+| :----------------------------- | :---------------------------------------------------------------------------------------------- |
+| No existe join                 | AU915, canales 8–15, claves OTAA, DevEUI y antena.                                              |
+| Hay join, no hay valores       | Esperar reporte y comprobar codec/modelo en el NS.                                              |
+| Uplink en NS, nada en Node-RED | NS habilitado, MQTT in local, filtros y Debug completo.                                         |
+| Error “Falta object”           | Revisar el codec del NS y el mensaje completo de MQTT in local.                                 |
+| No conecta a ThingsBoard       | Host y puerto MQTT, token del gateway, TLS y hora del equipo.                                   |
+| No aparecen hijos              | Gateway habilitado y publicación en `v1/gateway/connect`; nombres DevEUI.                       |
+| Dashboard sin datos            | Alias correcto y ventana temporal. Las muestras conservan su fecha de captura.                  |
+| RPC no llega                   | Seleccionar el hijo LT y registrarlo mediante Gateway API. Revisar la suscripción RPC.          |
+| RPC indica simulación          | Cambiar `ENABLE_DOWNLINK` después del ensayo manual.                                            |
+| RPC preparado, sin actuación   | Payload dinámico, MQTT out local, EUI, FPort, clase C y registro de paquetes.                   |
+| DO reporta H y LED apagado     | Corresponde a salida liberada. Sin carga puede flotar; no significa que suministre una tensión. |
+| Consulta de estado antigua     | Esperar uplink reciente y revisar intervalo frente a `STATE_MAX_AGE_S`.                         |
+| Segundo comando rechazado      | Esperar dos segundos y usar una nueva solicitud RPC.                                            |
 
 ## Ejercicio de cierre
 

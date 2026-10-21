@@ -6,7 +6,7 @@
 
 MQTT utiliza un broker. Un cliente publica un mensaje en un **topic**; otro cliente se suscribe a ese topic para recibirlo. El contenido es el **payload**. El topic permite enrutar el mensaje, pero no define por sí mismo la estructura de sus datos.
 
-El flujo usa MQTT con dos brokers separados: el local del UG56 y el de ThingsBoard. La conexión con el LNS utiliza nodos MQTT estándar. La dirección web de ThingsBoard puede usar un puerto diferente al servicio MQTT.
+El flujo usa MQTT con dos brokers separados: el local del UG56 y el de ThingsBoard. La conexión con el NS utiliza nodos MQTT estándar. La dirección web de ThingsBoard puede usar un puerto diferente al servicio MQTT.
 
 JSON.\
 Texto estructurado con nombres y valores. `"temperature":27` representa una medición numérica.
@@ -35,19 +35,19 @@ flowchart LR
   nr <-->|"Internet: MQTT + TLS, QoS 1"| tb
 ```
 
-**Uplink:** dispositivo → LNS → broker local → Node-RED → ThingsBoard. El LNS publica en:
+**Uplink:** dispositivo → NS → broker local → Node-RED → ThingsBoard. El NS publica en:
 
 `application/<APP_ID>/device/<DEV_EUI>/rx`
 
 Node-RED transforma y publica en `v1/gateway/telemetry`.
 
-**Control:** ThingsBoard envía una solicitud RPC; Node-RED prepara el comando y publica en `application/<APP_ID>/device/<DEV_EUI>/tx`. El LNS programa la transmisión LoRaWAN al LT. El ID de aplicación se adapta a cada instalación.
+**Control:** ThingsBoard envía una solicitud RPC; Node-RED prepara el comando y publica en `application/<APP_ID>/device/<DEV_EUI>/tx`. El NS programa la transmisión LoRaWAN al LT. El ID de aplicación se adapta a cada instalación.
 
 ## Las piezas de Node-RED
 
 | Nodo / acción  | Función                                                 |
 | :------------- | :------------------------------------------------------ |
-| MQTT in local  | Recibe directamente los uplinks del LNS embebido.       |
+| MQTT in local  | Recibe directamente los uplinks del NS embebido.        |
 | MQTT out local | Envía al dispositivo el comando recibido de la función. |
 | MQTT in        | Recibe solicitudes RPC desde ThingsBoard.               |
 | Function       | Ejecuta la transformación de los datos en JavaScript.   |
@@ -61,7 +61,7 @@ Cada nodo recibe un objeto `msg`. En las muestras MQTT v2, la identidad, los dat
 
 ```javascript
 msg.payload.devEUI              // Identificador del dispositivo
-msg.payload.object              // Datos ya decodificados por LNS
+msg.payload.object              // Datos ya decodificados por NS
 msg.payload.data        // Trama de radio en Base64
 msg.payload.time        // Hora del uplink
 ```
@@ -83,6 +83,6 @@ JSON es un formato de texto para intercambiar datos. Un objeto usa llaves y pare
 
 En este ejemplo, `devEUI` es texto y `object` contiene otro objeto con tres números. Si MQTT in entrega un objeto JSON, `msg.payload.object.temperature` devuelve el número 25.3. Si entrega texto, primero debe convertirse con un nodo JSON o `JSON.parse`; no se puede navegar ese texto como si ya fuera un objeto.
 
-En JavaScript, `JSON.stringify(objeto)` hace la conversión inversa: produce texto JSON. El formato organiza los datos, pero no define sus unidades ni decodifica Base64. El codec del LNS es quien interpreta los bytes de cada sensor. Por ejemplo, `"25.3"` es una cadena y `25.3` es un número: esa diferencia importa al graficar.
+En JavaScript, `JSON.stringify(objeto)` hace la conversión inversa: produce texto JSON. El formato organiza los datos, pero no define sus unidades ni decodifica Base64. El codec del NS es quien interpreta los bytes de cada sensor. Por ejemplo, `"25.3"` es una cadena y `25.3` es un número: esa diferencia importa al graficar.
 
 **Comprobación:** Localice un nodo de entrada, la función de normalización y el nodo de salida del flujo importado.

@@ -12,9 +12,9 @@ Esta guía utiliza la revisión v4: **completar el asistente, descargar JSON, im
 
 3. Abrir `/ug56-configurator-v4/setup` en el mismo origen y puerto que Node-RED; conservar cualquier prefijo HTTP propio de la instalación.
 
-4. Añadir una fila por equipo con DevEUI, modelo, aplicación LNS y FPort. Para varias aplicaciones, usar `application/+/device/+/rx`. Dejar downlinks reales desactivados al comenzar.
+4. Añadir una fila por equipo con DevEUI, modelo, aplicación NS y FPort. Para varias aplicaciones, usar `application/+/device/+/rx`. Dejar downlinks reales desactivados al comenzar.
 
-5. MQTT local: `127.0.0.1:1883`, sin TLS; usuario `USUARIO_MQTT_LOCAL`, contraseña `CLAVE_MQTT_LOCAL`. Revisar la transmisión MQTT del LNS.
+5. MQTT local: `127.0.0.1:1883`, sin TLS; usuario `USUARIO_MQTT_LOCAL`, contraseña `CLAVE_MQTT_LOCAL`. Revisar la transmisión MQTT del NS.
 
 6. ThingsBoard: `altronics.app:8883`, TLS, token del gateway lógico como usuario y contraseña vacía. En el taller, desactivar verificación del certificado del servidor; no cargar certificados de cliente. QoS 1. El gateway lógico y su token se obtienen siguiendo la sección de ThingsBoard.
 
@@ -68,7 +68,7 @@ Los nodos Catch y Debug muestran errores de estructura. Si MQTT in local no entr
 
 El nodo **Uplink generico: object a ThingsBoard** utiliza el DevEUI como identidad y copia los campos de `object`. No contiene una lista de modelos ni restringe el uplink al AM102 y al LT. El registro sirve para precargar equipos y habilitar sus RPC; no limita la telemetría genérica.
 
-1. Registrar el nuevo dispositivo en el LNS y asignar el codec de su modelo.
+1. Registrar el nuevo dispositivo en el NS y asignar el codec de su modelo.
 
 2. Verificar DevEUI y `object` en MQTT in local. Se admiten los alias `deveui`, `devEUI` y `eui`, en la raíz o en una envoltura JSON dentro de `msg.payload`.
 
@@ -99,7 +99,7 @@ El nodo **Estados LT por dispositivo y salida** conserva la lógica específica 
 }
 ```
 
-1. Registrar cada sensor en el LNS con sus propias claves OTAA y codec.
+1. Registrar cada sensor en el NS con sus propias claves OTAA y codec.
 
 2. Añadir una entrada al JSON, sustituyendo el DevEUI ficticio por los 16 caracteres del equipo. El modelo debe ser `LT22222` o `AM102`.
 
@@ -115,4 +115,4 @@ El nodo **Estados LT por dispositivo y salida** conserva la lógica específica 
 
 Cada LT conserva sus estados y timestamps por salida; las escrituras tienen deduplicación y separación temporal por dispositivo. No se necesitan variables adicionales ni copias completas del flujo.
 
-Para telemetría solamente, basta registrar el equipo en el LNS y recibir su primer uplink válido: el conversor también acepta dispositivos fuera del registro. Para RPC sí se exige una entrada válida. Modelos nuevos necesitan su encoder de downlink; el emisor común puede mantenerse.
+Para telemetría solamente, basta registrar el equipo en el NS y recibir su primer uplink válido: el conversor también acepta dispositivos fuera del registro. Para RPC sí se exige una entrada válida. Modelos nuevos necesitan su encoder de downlink; el emisor común puede mantenerse.

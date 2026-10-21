@@ -13,3 +13,9 @@ Esta wiki adapta la guía del participante v4. Los PDFs privados del taller se d
 5. [ThingsBoard Gateway API](https://thingsboard.io/docs/reference/gateway-api/overview/) y [Gateway RPC](https://thingsboard.io/docs/reference/gateway-api/rpc/). La documentación web puede describir versiones posteriores a CE 3.5.0; verificar los widgets de la instalación real.
 
 6. Material del instructor: guía USRIOT, borrador LoRaWAN, flujo LPS8V2 y las dos muestras de uplink.
+
+## Configuración del AM102
+
+Fuente técnica: [Milesight, acceso NFC al AM102](https://www.milesight.com/products/docs/en/am102/steps/am100/access-the-sensor.html).
+Fuente técnica: [AM102, LoRaWAN Settings](https://www.milesight.com/products/docs/en/am102/steps/am100/lorawan-settings.html).
+Fuente técnica: [AM102, General Settings](https://www.milesight.com/products/docs/en/am102/steps/am100/general-settings.html).

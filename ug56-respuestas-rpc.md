@@ -22,7 +22,7 @@ Fuente técnica: [ThingsBoard, solicitud y respuesta Gateway RPC](https://things
 
 ## Tres evidencias diferentes
 
-1. **Preparación:** Node-RED valida la solicitud y la entrega a MQTT out local con el payload preparado. Es lo que indica la respuesta anterior; no confirma que el LNS haya aceptado el downlink.
+1. **Preparación:** Node-RED valida la solicitud y la entrega a MQTT out local con el payload preparado. Es lo que indica la respuesta anterior; no confirma que el NS haya aceptado el downlink.
 
 2. **Estado reportado:** el LT envía un uplink y el dashboard actualiza su telemetría. Esto describe el estado informado por el equipo.
 

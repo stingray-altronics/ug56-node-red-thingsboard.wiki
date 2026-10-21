@@ -1,4 +1,4 @@
-# Conexión MQTT entre LNS y Node-RED
+# Conexión MQTT entre NS y Node-RED
 
 > Los DevEUI mostrados en esta wiki son ficticios. Sustitúyalos por los de su empresa; los valores de medición proceden de las muestras de referencia.
 
@@ -12,9 +12,9 @@ El puerto del broker MQTT local es 1883. Comprobar la conexión antes de iniciar
 
 ## Prueba de entrada
 
-1. Mantener habilitado el LNS y su transmisión MQTT hacia el broker local. Registrar los dispositivos en la aplicación correspondiente y asignar sus codecs. Anotar su ID; 2 es solo el ejemplo de las muestras.
+1. Mantener habilitado el NS y su transmisión MQTT hacia el broker local. Registrar los dispositivos en la aplicación correspondiente y asignar sus codecs. Anotar su ID; 2 es solo el ejemplo de las muestras.
 
-2. Configurar `LNS_UPLINK_TOPIC` como `application/<APP_ID>/device/+/rx`, sustituyendo el ID real, con salida JSON. Activar Debug “MQTT LNS: mensaje completo”.
+2. Configurar `LNS_UPLINK_TOPIC` como `application/<APP_ID>/device/+/rx`, sustituyendo el ID real, con salida JSON. Activar Debug “MQTT NS: mensaje completo”.
 
 3. Revisar `msg.payload.devEUI`, `msg.payload.object`, `msg.payload.time` y `msg.topic`. Las muestras v2 ya incluyen datos decodificados.
 
@@ -30,7 +30,7 @@ msg.retain = false;
 return msg;
 ```
 
-`data` contiene Base64 de los bytes `030111`. Escribir `fport` en minúsculas; el uplink usa `fPort`. El ID de aplicación del LNS y el FPort LoRaWAN son conceptos distintos, aunque aquí ambos valgan 2. El puerto TCP del broker es 1883.
+`data` contiene Base64 de los bytes `030111`. Escribir `fport` en minúsculas; el uplink usa `fPort`. El ID de aplicación del NS y el FPort LoRaWAN son conceptos distintos, aunque aquí ambos valgan 2. El puerto TCP del broker es 1883.
 
 La simulación no publica comandos. La respuesta RPC confirma preparación local, no entrega MQTT ni actuación física. Se usa QoS 0 local y retain desactivado; comprobar Packets y un uplink posterior. ThingsBoard usa otra conexión MQTT, con QoS 1.
 

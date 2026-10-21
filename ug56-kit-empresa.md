@@ -20,7 +20,7 @@ Complete la ficha al abrir, identificar y activar los equipos, agregando los dat
 | Firmware UG56 / LT / AM102        | \[completar]                |
 | URL de Node-RED (en el UG56)      | \[completar]                |
 | Versión de Node-RED               | \[completar]                |
-| ID de aplicación LNS              | \[completar]                |
+| ID de aplicación NS               | \[completar]                |
 | Nombre del gateway en ThingsBoard | \[completar]                |
 | FPort downlink LT verificado      | \[completar]                |
 | ThingsBoard web                   | <https://altronics.app/pwa> |
@@ -34,4 +34,4 @@ Complete la ficha al abrir, identificar y activar los equipos, agregando los dat
 | LT-22222-L |        | Control y estado |
 | AM102      |        | Telemetría       |
 
-**Comprobación:** Kit propio identificado y ficha iniciada. Continúe con el acceso al UG56; copie las identidades digitalmente en el LNS y en el registro del flujo al configurarlos.
+**Comprobación:** Kit propio identificado y ficha iniciada. Continúe con el acceso al UG56; copie las identidades digitalmente en el NS y en el registro del flujo al configurarlos.

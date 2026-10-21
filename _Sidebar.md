@@ -23,7 +23,7 @@
 - [Lab 2: preparación del kit de cada empresa](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-kit-empresa)
 - [UG56: acceso y servidor de red](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-ug56-lns)
 - [AM102 y LT-22222-L](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-configurar-sensores)
-- [Conexión MQTT entre LNS y Node-RED](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-mqtt-lns)
+- [Conexión MQTT entre NS y Node-RED](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-mqtt-lns)
 - [Lectura de las muestras reales](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-muestras-uplink)
 - [Importación y puesta en marcha de Node-RED](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-node-red-v4)
 - [ThingsBoard CE 3.5.0: telemetría](https://github.com/stingray-altronics/ug56-node-red-thingsboard/wiki/ug56-thingsboard-telemetria)
